@@ -48,7 +48,7 @@ A button with two sleepy eyes that open when your pointer comes near, and follow
   </picture>
 </a>
 
-Eight die-cut stickers to use in place of flat icons. You can pick one up and throw it.
+Eight die-cut stickers, each in its own mood. You can pick one up and throw it.
 
 ### [Gem Clip](https://yannworks.github.io/experiments/#/gem-clip)
 

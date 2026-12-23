@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-11-21.
+Last updated: 2026-12-23.
 
 ## Goal
 
@@ -16,7 +16,7 @@ A public lab of small React UI components that anyone can copy, published at htt
 - Home and site redesign (2026-10-30, published): a personal note above the live components, one 640 px column, one text size, warm neutrals, Inter Variable. `src/transition.ts` handles page and theme changes with the View Transitions API.
 - `experiments/shoji-bento` (2026-10-30): a bento grid made of thin lines, in three sizes of 3, 5 and 7 compartments. Drag a line and the compartments make room, with type that follows its room. It is the `seam` version kept from three prototypes; `tray` and `dive` are gone.
 - `experiments/gem-clip` (2026-11-07): a copy control for a block of text. A paper clip on the top edge opens as it slides on, snaps shut on the block and holds while it says "Copied". Three sizes. Kept from two rounds of prototypes (first Lift, Clip and Tear, then the Pince, Glisse and Clac motions); the others are gone. The clip was drawn from a Codex image kept in `docs/references/gem-clip-paperclip.png`.
-- `experiments/die-cut` (2026-11-07): eight die-cut stickers (laptop, headphones, notebook, light bulb, paper clip, floppy disk, assistant bubble, coffee mug) in one `DieCut` component, `sm`/`md`/`lg` or any pixel size. `tilt` leans a sticker toward the mouse; `movable` lets you pick it up, throw it and drop it inside its parent. Each drawing came from a Codex image (`docs/references/sticker-*.png`) redrawn by hand as SVG, 1.5 to 3 KB each. Kept after three prototypes (Peel, Slap, Sheet) and a rework toward the motion of Stick It Up; the others are gone.
+- `experiments/die-cut` (2026-11-07, new drawings 2026-12-23): eight die-cut stickers (MacBook Air, mug, headphones, globe, sleepy button, notebook, Eiffel tower, envelope) in one `DieCut` component, `sm`/`md`/`lg` or any pixel size. `tilt` leans a sticker toward the mouse; `movable` lets you pick it up, throw it and drop it inside its parent. Each sticker has a mood: one small CSS gesture, one sticker at a time on the page, and pupils that follow a hand close by; `still` turns both off. Drawn as SVG by GPT-6.3 Astra through Codex, inspired by Winkfold's Bauhaus pack.
 - `experiments/snooze-button` (2026-11-07): a button with two sleepy eyes that open when the pointer comes within 120 px, follow it, squint on press, go round while `status="loading"` and smile on `status="success"`. Sizes `sm`/`md`/`lg`, tones `ink`/`paper`, `--accent`, eyes-only form. Rebuilt from a video, which stays out of the repo. Kept Ink from three prototypes (Ink, Peek, Line); its Codex states sheet is `docs/references/snooze-button-states.png`.
 - `experiments/pull-tab` (2026-11-08): an accordion where each answer is a drawer that slides out from under its question. A tab hangs under each row: pull it with a mouse or pen and let go, and the speed decides open or closed. Single or `multiple`, controlled or not, three sizes, `hidden="until-found"` for find in page, no color of its own. Kept Drawer from three prototypes (Fold, Drawer, Split); its Codex board is `docs/references/pull-tab-board.png`.
 - README with previews (2026-10-30): a hero picture and one picture per experiment in `docs/readme/`, in both themes, made by `npm run readme`. The list in `README.md` between the markers is generated; edit `demo.tsx` meta, not the list.
@@ -132,6 +132,15 @@ Checked: `npm run build` passes with no size warning. Dev server and production 
 - Gem Clip's muted colour 55% -> 65% (the "Copied" note reaches 4.9:1 at worst, light theme) and Shoji Bento's lines 18% -> 52%, hover 55% -> 80% (3.3:1 at worst for the lines you drag). Found while bringing these components into Yann's personal site; reasons in `docs/decisions.md`.
 - Checked: `npm run build` passes; both components in both themes on the dev server (rest, hover, keyboard focus, "Copied"), zero console errors; `npm run readme` re-run, only the Gem Clip and Shoji Bento pictures kept.
 - Published on Yann's go-ahead: `main` fast-forwarded to `6342f05`, deploy passed, the live site serves the new colours (lines 52%, note 65%) with zero console errors. Yann's personal site bundles these components from this commit.
+
+## Verification of the new Die Cut stickers (2026-12-23, local, branch `naive-stickers`)
+
+- `npm run build` passes from a clean copy of the branch. Dev page seen in both themes at 1000 px and in the light one at 390 px, home seen, zero console errors.
+- Frame-by-frame strips (Chromium, page clock stepped) of the eight gestures and of a throw with the mouse. One sticker at a time moves; over 20 s without a hand, the page asks for no animation frame.
+- Reduced motion emulated: no gesture and no pupil moved in 8 s, or with the mouse on a sticker.
+- The eight files from `stickerSvg()` hold no `data-` attribute.
+- `npm run readme` was run in a copy, with a test build of Chrome through `CHROME_PATH`, because Google Chrome isn't installed on this Mac anymore. Only the two Die Cut pictures, `og.png` and the list in `README.md` were brought back.
+- Not tested: a real phone, a real screen reader, Firefox.
 
 ## Published (2026-11-09)
 
