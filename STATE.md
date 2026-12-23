@@ -141,6 +141,7 @@ Checked: `npm run build` passes with no size warning. Dev server and production 
 - The eight files from `stickerSvg()` hold no `data-` attribute.
 - `npm run readme` was run in a copy, with a test build of Chrome through `CHROME_PATH`, because Google Chrome isn't installed on this Mac anymore. Only the two Die Cut pictures, `og.png` and the list in `README.md` were brought back.
 - Not tested: a real phone, a real screen reader, Firefox.
+- Published on Yann's go-ahead: `main` moved to `a38dd54` in one commit, deploy passed, the live site serves the new build with the eight stickers and zero console errors.
 
 ## Published (2026-11-09)
 
